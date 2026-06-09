@@ -51,6 +51,11 @@
     img{display:block;max-width:100%}
     a{cursor:none}
     button{cursor:none}
+    /* ===== MOBILE: restore native cursor, hide custom cursor elements ===== */
+    @media(pointer:coarse){
+      body,a,button{cursor:auto}
+      #cur-dot,#cur-ring{display:none!important}
+    }
 
     /* ===== SCROLL PROGRESS ===== */
     #scr-bar{
@@ -1275,7 +1280,7 @@ document.addEventListener('mouseover',e=>{
   function resize(){cv.width=innerWidth;cv.height=innerHeight}
   resize();addEventListener('resize',resize);
   // Mix of sky blue and yellow particles
-  const COLORS=['oklch(73% 0.185 219 / 0.45)','oklch(83% 0.14 219 / 0.3)','oklch(88% 0.195 97 / 0.35)','oklch(77% 0.165 97 / 0.25)'];
+  const COLORS=['rgba(0,180,230,0.45)','rgba(100,210,240,0.3)','rgba(255,215,0,0.35)','rgba(230,190,0,0.25)'];
   for(let i=0;i<N;i++){
     pts.push({
       x:Math.random()*innerWidth,y:Math.random()*innerHeight,
@@ -1296,7 +1301,7 @@ document.addEventListener('mouseover',e=>{
       const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.hypot(dx,dy);
       if(d<120){
         cx.beginPath();
-        cx.strokeStyle=`oklch(73% 0.185 219 / ${0.09*(1-d/120)})`;
+        cx.strokeStyle=`rgba(0,180,230,${0.09*(1-d/120)})`;
         cx.lineWidth=.5;cx.moveTo(pts[i].x,pts[i].y);cx.lineTo(pts[j].x,pts[j].y);cx.stroke();
       }
     }
@@ -1530,7 +1535,7 @@ document.querySelectorAll('.nav-ul a').forEach(a=>a.addEventListener('click',()=
   let sparks=[];
   function resize(){cv.width=innerWidth;cv.height=innerHeight}resize();addEventListener('resize',resize);
   function burst(x,y){
-    const cols=['oklch(73% 0.185 219)','oklch(83% 0.14 219)','oklch(88% 0.195 97)','oklch(77% 0.165 97)','oklch(96% 0.12 90)'];
+    const cols=['rgba(0,180,230,1)','rgba(100,210,240,1)','rgba(255,215,0,1)','rgba(230,190,0,1)','rgba(255,240,160,1)'];
     for(let i=0;i<16;i++){
       const a=Math.PI*2/16*i+(Math.random()-.5)*.5,sp=Math.random()*5+2;
       sparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,col:cols[i%cols.length],sz:Math.random()*2.8+1});
